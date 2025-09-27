@@ -71,17 +71,15 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	}
 
 	var calories float64
-	var result string
+	var result string = fmt.Sprintf("Тип тренировки: %s\n", trainingType)
 
 	switch trainingType {
 	case "Бег":
 		{
-			result = "Тип тренировки: Бег\n"
 			calories, err = RunningSpentCalories(steps, weight, height, duration)
 		}
 	case "Ходьба":
 		{
-			result = "Тип тренировки: Ходьба\n"
 			calories, err = WalkingSpentCalories(steps, weight, height, duration)
 		}
 	default: //тестовая система принимает только если ошибка на русском
@@ -125,7 +123,7 @@ func WalkingSpentCalories(steps int, weight, height float64, duration time.Durat
 		return 0, fmt.Errorf("%w: steps must be greater than zero", ErrInputFormat)
 	}
 	if weight <= 0 || height <= 0 {
-		return 0, fmt.Errorf("%w: wrong body parameters", ErrInputFormat)
+		return 0, fmt.Errorf("%w: body parameters must be greater than zero", ErrInputFormat)
 	}
 	if duration <= 0 {
 		return 0, fmt.Errorf("%w: duration must be greater than zero", ErrInputFormat)
